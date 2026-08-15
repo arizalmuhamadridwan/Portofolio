@@ -1,0 +1,370 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════
+   DESIGN TOKENS — Neobrutalism Theme
+   Bold, raw, high-contrast.
+   ═══════════════════════════════════════════════════════ */
+
+:root,
+[data-theme="light"] {
+  /* ── Background Tiers ── */
+  --bg-primary: #F4F4F0;
+  --bg-secondary: #E9E9E4;
+  --bg-tertiary: #DCDCC9;
+  --bg-elevated: #FFFFFF;
+
+  /* ── Text Tiers ── */
+  --text-primary: #111111;
+  --text-secondary: #222222;
+  --text-tertiary: #444444;
+  --text-muted: #666666;
+
+  /* ── Accents (Bright, Unapologetic) ── */
+  --accent-yellow: #FFD500;
+  --accent-cyan: #00F0FF;
+  --accent-red: #FF3B30;
+  --accent-purple: #B86BFF;
+  --accent-lime: #A3E635;
+  --accent-blue: #0055FF;
+
+  --primary-brand: var(--accent-yellow);
+
+  /* ── Structural ── */
+  --border-strong: #111111;
+  --border-width: 3px;
+  
+  /* ── Neobrutalist Hard Shadows ── */
+  --shadow-offset: 6px;
+  --shadow-hover-offset: 2px;
+  --shadow-color: #111111;
+  --shadow-neo: var(--shadow-offset) var(--shadow-offset) 0px 0px var(--shadow-color);
+  --shadow-neo-hover: var(--shadow-hover-offset) var(--shadow-hover-offset) 0px 0px var(--shadow-color);
+  --shadow-neo-sm: 4px 4px 0px 0px var(--shadow-color);
+
+  /* ── Transitions ── */
+  --ease-neo: cubic-bezier(0.25, 1, 0.5, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+
+  /* ── Radius (Sharp or slightly rounded, let's go slightly rounded) ── */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+}
+
+[data-theme="dark"] {
+  /* ── Background Tiers ── */
+  --bg-primary: #121212;
+  --bg-secondary: #1E1E1E;
+  --bg-tertiary: #2C2C2C;
+  --bg-elevated: #181818;
+
+  /* ── Text Tiers ── */
+  --text-primary: #FFFFFF;
+  --text-secondary: #E0E0E0;
+  --text-tertiary: #B0B0B0;
+  --text-muted: #808080;
+
+  /* ── Structural ── */
+  --border-strong: #FFFFFF;
+  --shadow-color: #FFFFFF;
+  
+  --primary-brand: var(--accent-yellow);
+}
+
+
+/* ═══════════════════════════════════════════════════════
+   GLOBAL RESETS & BODY
+   ═══════════════════════════════════════════════════════ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-secondary);
+  font-family: 'Inter', 'Satoshi', system-ui, sans-serif;
+  line-height: 1.65;
+  overflow-x: hidden;
+  transition: background-color var(--duration-normal) var(--ease-neo),
+              color var(--duration-normal) var(--ease-neo);
+}
+
+/* ── Light Grid Texture ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: 
+    linear-gradient(to right, var(--text-primary) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--text-primary) 1px, transparent 1px);
+  background-size: 60px 60px;
+  opacity: 0.05;
+}
+
+
+/* ═══════════════════════════════════════════════════════
+   TYPOGRAPHY CLASSES
+   ═══════════════════════════════════════════════════════ */
+
+.font-display { font-family: 'Cabinet Grotesk', 'Satoshi', system-ui, sans-serif; font-weight: 900; }
+.font-heading { font-family: 'Satoshi', 'Inter', system-ui, sans-serif; font-weight: 800; }
+.font-body { font-family: 'Inter', system-ui, sans-serif; font-weight: 500; }
+.font-mono { font-family: 'JetBrains Mono', 'Fira Code', monospace; font-weight: 700; }
+
+
+/* ═══════════════════════════════════════════════════════
+   NEOBRUTALIST CARD — Primary reusable card component.
+   MUST be used by ALL card elements.
+   ═══════════════════════════════════════════════════════ */
+
+.neo-card {
+  background: var(--bg-elevated);
+  border: var(--border-width) solid var(--border-strong);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-neo);
+  position: relative;
+  overflow: hidden;
+  transition: all var(--duration-normal) var(--ease-neo);
+}
+
+.neo-card:hover {
+  transform: translate(calc(var(--shadow-offset) - var(--shadow-hover-offset)), calc(var(--shadow-offset) - var(--shadow-hover-offset)));
+  box-shadow: var(--shadow-neo-hover);
+}
+
+
+/* ═══════════════════════════════════════════════════════
+   INTERACTIVE ELEMENTS — Buttons & Tags
+   ═══════════════════════════════════════════════════════ */
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 28px;
+  background: var(--primary-brand);
+  color: #111;
+  font-family: 'Satoshi', sans-serif;
+  font-weight: 800;
+  font-size: 0.875rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: var(--border-width) solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-neo-sm);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-neo);
+  text-decoration: none;
+}
+
+.btn-primary:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px 0px var(--shadow-color);
+}
+
+.btn-primary:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0px 0px 0px 0px var(--shadow-color);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 28px;
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-family: 'Satoshi', sans-serif;
+  font-weight: 800;
+  font-size: 0.875rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: var(--border-width) solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-neo-sm);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-neo);
+  text-decoration: none;
+}
+
+.btn-secondary:hover {
+  background: var(--accent-cyan);
+  color: #111;
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px 0px var(--shadow-color);
+}
+
+.btn-secondary:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0px 0px 0px 0px var(--shadow-color);
+}
+
+/* ── Skill/Tech Tag Pill ── */
+.tag-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  background: var(--bg-elevated);
+  border: 2px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  box-shadow: 2px 2px 0px 0px var(--shadow-color);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  transition: all var(--duration-fast) var(--ease-neo);
+  white-space: nowrap;
+}
+
+.tag-pill:hover {
+  background: var(--primary-brand);
+  color: #111;
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0px 0px var(--shadow-color);
+}
+
+
+/* ═══════════════════════════════════════════════════════
+   SECTION SPACING — Macro whitespace system
+   ═══════════════════════════════════════════════════════ */
+
+.section {
+  padding: 120px 24px;
+  max-width: 1280px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.section-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.875rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  background: var(--primary-brand);
+  display: inline-block;
+  padding: 4px 12px;
+  border: 2px solid var(--border-strong);
+  box-shadow: 3px 3px 0px 0px var(--shadow-color);
+  margin-bottom: 24px;
+}
+
+.section-title {
+  font-family: 'Cabinet Grotesk', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: var(--text-primary);
+  line-height: 1.12;
+  margin-bottom: 48px;
+  text-transform: uppercase;
+  text-shadow: 2px 2px 0px var(--shadow-color);
+}
+
+[data-theme="dark"] .section-title {
+  text-shadow: 2px 2px 0px var(--primary-brand);
+}
+
+@media (min-width: 768px) {
+  .section-title { font-size: 4rem; }
+  .section { padding: 140px 40px; }
+}
+
+/* ── Project Screenshot Mockup Frame ── */
+.screenshot-frame {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  position: relative;
+  border: var(--border-width) solid var(--border-strong);
+  box-shadow: var(--shadow-neo);
+  background: var(--bg-elevated);
+}
+
+.screenshot-frame::before {
+  content: '';
+  display: block;
+  height: 36px;
+  background: var(--bg-tertiary);
+  border-bottom: var(--border-width) solid var(--border-strong);
+  position: relative;
+}
+
+.screenshot-frame::after {
+  content: '● ● ●';
+  position: absolute;
+  top: 10px;
+  left: 16px;
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--text-primary);
+  z-index: 1;
+}
+
+
+/* ═══════════════════════════════════════════════════════
+   SCROLLBAR
+   ═══════════════════════════════════════════════════════ */
+
+::-webkit-scrollbar { width: 12px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); border-left: 2px solid var(--border-strong); }
+::-webkit-scrollbar-thumb { background: var(--primary-brand); border-left: 2px solid var(--border-strong); border-bottom: 2px solid var(--border-strong); }
+::-webkit-scrollbar-thumb:hover { background: var(--accent-red); }
+
+
+/* ═══════════════════════════════════════════════════════
+   REDUCED MOTION
+   ═══════════════════════════════════════════════════════ */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* ═══════════════════════════════════════════════════════
+   SELECTION
+   ═══════════════════════════════════════════════════════ */
+
+::selection {
+  background: var(--primary-brand);
+  color: #111;
+}
+
+
+/* ═══════════════════════════════════════════════════════
+   UTILITY CLASSES
+   ═══════════════════════════════════════════════════════ */
+
+.text-gradient {
+  /* In Neobrutalism, we prefer solid colors over gradients. Let's make it a stark color change or underline */
+  color: var(--primary-brand);
+  text-shadow: 2px 2px 0px var(--shadow-color);
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 4px solid var(--primary-brand);
+  outline-offset: 2px;
+}
+
+.focus-ring:focus-visible {
+  outline: 4px solid var(--primary-brand);
+  outline-offset: 2px;
+}
